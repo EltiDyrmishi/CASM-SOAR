@@ -32,6 +32,17 @@ I due stati appartengono a **scansioni IVRE distinte**. La scheda aggregata di u
 
 Altri casi verificati includono l'arresto di un container Redis non autorizzato (S02), l'osservazione di traffico UDP/53 tramite Zeek e IVRE Flow (S03) e il rilevamento di un titolo HTTP modificato con escalation manuale (S09).
 
+## Dove eseguire i comandi
+
+Il codice è nella sottocartella `CASM_SOAR/` del repository. Dopo aver clonato il progetto, entrare nella cartella prima di eseguire test o script:
+
+```bash
+git clone https://github.com/EltiDyrmishi/CASM-SOAR.git
+cd CASM-SOAR/CASM_SOAR
+```
+
+Il repository è inizialmente privato: il clone funziona soltanto per chi ha accesso.
+
 ## Eseguire i test offline
 
 Richiede Python 3.10 o successivo; non servono container in esecuzione:
