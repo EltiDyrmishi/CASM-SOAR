@@ -1,6 +1,6 @@
 # CASM SOAR
 
-**Laboratorio universitario di monitoraggio dei servizi di rete e risposta automatizzata ad anomalie controllate.**
+**Laboratorio di monitoraggio dei servizi di rete e risposta automatizzata ad anomalie controllate.**
 
 Ho sviluppato CASM SOAR per il corso di Reti di Calcolatori del Corso di Laurea in Informatica, Scienza e Tecnologia dell'Università di Urbino. L'obiettivo è verificare come rilevare cambiamenti nei servizi raggiungibili di una rete, confrontarli con una configurazione iniziale (*baseline*) e, solo per alcuni casi previsti, applicare una risposta automatica seguita da una nuova misura.
 
