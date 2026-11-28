@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Configurazione locale e dati del laboratorio
+.env
+.env.*
+/runs/
+/catture/
+/casm_artifacts/
+/ivre-share/
+/screenshots/
+*.lock
+
+# Conserviamo solo i log Zeek di esempio usati dai test.
+*.log
+!/zeek-logs/conn.log
+!/zeek-logs/http.log
