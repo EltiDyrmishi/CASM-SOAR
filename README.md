@@ -19,6 +19,34 @@ Il progetto è un **prototipo sperimentale per un ambiente isolato**, non un sis
 
 La rete di laboratorio utilizza il bridge Docker, con scoperta nel prefisso `172.17.0.0/24`. I server della configurazione di riferimento sono `server_web` (80), `server_db` (3306), `server_redis` (6379), `server_ftp` (21) e `server_smtp` (1025, 8025).
 
+## Screenshot del laboratorio
+
+Le immagini seguenti sono acquisite durante gli esperimenti nel laboratorio virtuale. Le schermate IVRE possono mostrare informazioni provenienti da scansioni di momenti diversi: la vista aggregata non rappresenta necessariamente lo stato corrente dei container.
+
+### Host, servizi e prodotti in IVRE
+
+![Dashboard IVRE: host e prodotti rilevati nella rete di laboratorio](docs/images/01_ivre_prodotti.png)
+
+*La dashboard riunisce le informazioni archiviate dalle scansioni Nmap, inclusi i risultati delle prove con host aggiuntivi.*
+
+### Comunicazioni osservate con Zeek e IVRE Flow
+
+![IVRE Flow: grafo delle comunicazioni tra client e server Docker](docs/images/02_ivre_flow.png)
+
+*Grafo di IVRE Flow dopo l'importazione dei log Zeek: sette flussi aggregati, cinque server e un client. I flussi non coincidono con il numero delle connessioni individuali.*
+
+### Scenario S05: intervento del playbook
+
+![S05: terminale dell'orchestratore e risposta automatica sulla porta TCP 8888](docs/images/03_s05_playbook.png)
+
+*Il monitor rileva il listener HTTP inatteso sulla TCP/8888 e registra l'intervento previsto dal playbook.*
+
+### Scenario S05: verifica tramite acquisizioni IVRE
+
+![S05: confronto tra acquisizione incidente e verifica della porta TCP 8888](docs/images/04_s05_verifica.png)
+
+*Il confronto storico documenta la porta `open` nell'incidente e `closed` nella post-verifica. I record sono acquisizioni distinte.*
+
 ## Un risultato verificato: S05
 
 Durante la prova S05 viene avviato un servizio HTTP non autorizzato sulla TCP/8888 del server Web. L'orchestratore rileva l'apertura rispetto alla baseline, identifica `SimpleHTTPServer 0.6`, termina il listener di prova e verifica nuovamente la porta.
