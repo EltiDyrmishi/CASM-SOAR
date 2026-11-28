@@ -1,0 +1,15 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-11-16-19-32-37
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents	ip_proto
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]	count
+1794857552.579450	CqMX8s1MlZO95R2Ye	172.17.0.1	47502	172.17.0.2	80	tcp	-	0.003305	0	0	SF	T	T	0	ShAFf	4	216	2	112	-	6
+1794857557.605752	CepYPw2TSfUzvb0Zi2	172.17.0.1	46540	172.17.0.4	6379	tcp	-	0.000984	0	0	SF	T	T	0	ShAFf	4	216	2	112	-	6
+1794857557.671893	CPaYO01vFn6xBsq6Eb	172.17.0.1	36048	172.17.0.6	8025	tcp	-	0.008338	0	0	SF	T	T	0	ShAFaf	4	216	3	164	-	6
+1794857557.596261	CU0HGV18JY9U687nI6	172.17.0.1	60836	172.17.0.3	3306	tcp	-	0.001823	0	101	RSTO	T	T	0	ShAFdR	4	204	2	213	-	6
+1794857557.615477	C4a3bO12kzaUdxpcg3	172.17.0.1	34330	172.17.0.5	21	tcp	-	0.069373	0	20	RSTO	T	T	0	ShAFadR	4	204	3	184	-	6
+1794857557.625942	CL6PJ245LtFw0Ku0D	172.17.0.1	39990	172.17.0.6	1025	tcp	-	0.005153	0	35	RSTO	T	T	0	ShAFadR	4	204	3	199	-	6
+#close	2026-11-16-19-36-47

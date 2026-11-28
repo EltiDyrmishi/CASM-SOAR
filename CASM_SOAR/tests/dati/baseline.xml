@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nmaprun scanner="nmap">
+  <!-- Fixture sintetica per i test offline. -->
+  <scaninfo type="syn" protocol="tcp" numservices="10000" services="1-10000" />
+  <host>
+    <status state="up" />
+    <address addr="172.17.0.2" addrtype="ipv4" />
+    <ports>
+      <extraports state="closed" count="9999" />
+      <port protocol="tcp" portid="80">
+        <state state="open" />
+        <service name="http" product="Apache httpd" version="2.4" method="probed" />
+        <script id="http-title" output="Site doesn't have a title (text/html)." />
+      </port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" />
+    <address addr="172.17.0.3" addrtype="ipv4" />
+    <ports>
+      <extraports state="closed" count="9999" />
+      <port protocol="tcp" portid="3306">
+        <state state="open" />
+        <service name="mysql" product="MariaDB" version="10.6" method="probed" />
+      </port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" />
+    <address addr="172.17.0.4" addrtype="ipv4" />
+    <ports>
+      <extraports state="closed" count="9999" />
+      <port protocol="tcp" portid="6379">
+        <state state="open" />
+        <service name="redis" product="Redis" version="7" method="probed" />
+      </port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" />
+    <address addr="172.17.0.5" addrtype="ipv4" />
+    <ports>
+      <extraports state="closed" count="9999" />
+      <port protocol="tcp" portid="21">
+        <state state="open" />
+        <service name="ftp" product="vsftpd" version="" method="probed" />
+      </port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" />
+    <address addr="172.17.0.6" addrtype="ipv4" />
+    <ports>
+      <extraports state="closed" count="9998" />
+      <port protocol="tcp" portid="1025">
+        <state state="open" />
+        <service name="smtp" product="MailHog" version="" method="probed" />
+      </port>
+      <port protocol="tcp" portid="8025">
+        <state state="open" />
+        <service name="http" product="MailHog" version="" method="probed" />
+      </port>
+    </ports>
+  </host>
+  <runstats>
+    <finished exit="success" />
+    <hosts up="5" down="0" total="5" />
+  </runstats>
+</nmaprun>

@@ -1,0 +1,56 @@
+# Stack IVRE del laboratorio, separato dai cinque server osservati.
+services:
+  # MongoDB conserva le acquisizioni importate da IVRE.
+  ivredb:
+    image: mongo:4.4
+    container_name: ivre_db
+    restart: unless-stopped
+    volumes:
+      # Il volume mantiene i dati quando viene ricreato il container.
+      - ivre_mongo_data:/data/db
+
+  # Fornisce la documentazione usata dall'interfaccia IVRE.
+  ivredoku:
+    image: ivre/web-doku
+    container_name: ivredoku
+    restart: unless-stopped
+
+  # Collega le richieste della dashboard al database.
+  ivreuwsgi:
+    image: ivre/web-uwsgi
+    container_name: ivreuwsgi
+    restart: unless-stopped
+    environment:
+      - IVRE_DB_URL=mongodb://ivredb/
+    depends_on:
+      - ivredb
+
+  # Backend da cui vengono eseguiti i comandi di importazione e consultazione.
+  ivreclient:
+    image: ivre/client
+    container_name: ivre_backend
+    command: sleep infinity
+    restart: unless-stopped
+    environment:
+      - IVRE_DB_URL=mongodb://ivredb/
+    volumes:
+      # Cartella condivisa per i file scambiati con il backend.
+      - ./ivre-share:/ivre-share
+    depends_on:
+      - ivredb
+
+  # Interfaccia Web per consultare le misure archiviate.
+  ivreweb:
+    image: ivre/web
+    container_name: ivre_dashboard
+    restart: unless-stopped
+    ports:
+      # La dashboard risponde su localhost della macchina che esegue Docker.
+      - "127.0.0.1:8081:80"
+    depends_on:
+      - ivreuwsgi
+      - ivredoku
+
+# Dichiarazione del volume persistente usato da MongoDB.
+volumes:
+  ivre_mongo_data:
